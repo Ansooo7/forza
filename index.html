@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Horizon Rush</title>
+<style>
+body{margin:0;overflow:hidden;background:#101c2c;color:#fff;font:italic 600 14px "Barlow Condensed","Arial Narrow",sans-serif}
+#hud{position:fixed;right:24px;bottom:18px;text-align:right;text-shadow:0 2px 6px #000}
+#speed{font-size:72px;line-height:1}
+#help{position:fixed;left:16px;bottom:14px;text-shadow:0 1px 4px #000}
+#pause{position:fixed;inset:0;display:grid;place-content:center;background:#0b1422cc;font-size:40px}
+#pause[hidden]{display:none}
+button{font:inherit;font-size:22px;padding:8px 28px;background:#ffcf33;border:0;cursor:pointer}
+#touch button{position:fixed;min-width:62px;min-height:54px;border-radius:14px;background:#0b142299;color:#fff;border:2px solid #fff8;font-size:18px}
+#touch button:active{background:#ffcf33aa}
+#touch nav{position:fixed;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+#touch nav button{position:static;min-height:40px;font-size:15px}
+#touch[hidden],#start[hidden],.tilting .arrows{display:none}
+#start{position:fixed;inset:0;z-index:5;background:#0b1422ee;color:#fff;font-size:26px}
+.mobile{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mobile #help,.mobile #info{display:none}
+.mobile #hud{right:50%;transform:translateX(50%);bottom:8px;text-align:center}
+.mobile #speed{font-size:44px}
+.mobile #map{width:100px!important;top:8px!important;right:8px!important}
+.mobile div:has(>#pos){font-size:16px!important;left:10px!important;top:58px!important}
+#pause{overflow:auto;gap:8px;z-index:4}
+</style></head><body>
+<div id="hud"><div id="speed">0</div>km/h, gear <span style="color:#ff9d1e;font-size:40px" id="gear">N</span>, <span id="rpm">900</span> rpm<br>Nitro <meter id="nitro" max="1" value="1"></meter></div>
+<div id="vignette" style="position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#000a)"></div>
+<div style="position:fixed;left:24px;top:16px;font-size:30px;text-shadow:0 1px 4px #000">POSITION <span id="pos">-</span><br>LAP TIME <span id="lap">--</span><br>BEST <span id="best">--</span></div>
+<div id="count" style="position:fixed;left:0;right:0;top:25%;text-align:center;font-size:120px;color:#ffcf33;text-shadow:0 4px 16px #000;pointer-events:none"></div>
+<div id="info" style="position:fixed;left:16px;top:135px;font-size:18px;max-width:320px;text-shadow:0 1px 4px #000"></div>
+<canvas id="map" width="400" height="400" style="position:fixed;right:16px;top:16px;width:170px;background:#0b142299;border-radius:50%"></canvas>
+<div id="help">W accelerate, S brake/reverse, A/D steer, Space handbrake, Shift nitro, X slow-mo, C/1-4 camera, V cinematic, B look back, E engine, G manual (Q up, Z down), H horn, F lights, M map, R reset, Enter race, P pause</div>
+<div id="touch" hidden><button data-hold="KeyW" style="right:20px;bottom:20px;width:110px;height:110px">GAS</button><button data-hold="KeyS" style="left:20px;bottom:20px;width:110px;height:110px">BRAKE<br>REV</button><button data-hold="ShiftLeft" style="right:20px;bottom:142px">NITRO</button><button data-hold="Space" style="left:20px;bottom:142px">DRIFT</button><span class="arrows"><button data-hold="KeyA" style="left:145px;bottom:20px">&#9664;</button><button data-hold="KeyD" style="left:215px;bottom:20px">&#9654;</button></span><nav><button data-tap="Enter">RACE</button><button data-tap="KeyC">CAM</button><button data-tap="KeyR">RESET</button><button data-tap="KeyP">MENU</button></nav></div>
+<button id="start" hidden>Tap to start, then tilt to steer</button>
+<div id="pause" hidden><p>Paused</p><select id="track" style="font:inherit;font-size:22px"></select><button id="resume">Resume</button><button id="race">Start race</button><button id="time">Time: day</button><button id="weather">Weather: clear</button><button id="mute">Sound: on</button></div>
+<script type="module" src="/src/main.js"></script></body></html>
